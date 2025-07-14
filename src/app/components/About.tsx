@@ -81,7 +81,7 @@ export default function About() {
               {
                 title: "Vice Secretary",
                 name: "Harshit Joshi",
-                image: "/Scroll/Scroll2.png"
+                image: "/Scroll/Scroll2.jpg"
               },
               {
                 title: "Vice Secretary",
