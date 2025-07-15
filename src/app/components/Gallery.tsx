@@ -97,9 +97,10 @@ export default function CodingClubGallery() {
   return (
     <section
       ref={containerRef}
-      style={{ height: `${codingClubGallery.length * 100}vh` }}
+      style={{ height: `${codingClubGallery.length * 40}vh` }} // Fixed height for full scroll effect
       className="relative w-full bg-gradient-to-b from-gray-900 to-black overflow-hidden"
     >
+
       {/* Floating Code Background */}
       <div className="absolute inset-0 overflow-hidden opacity-20 pointer-events-none z-0">
         {[...Array(60)].map((_, i) => (

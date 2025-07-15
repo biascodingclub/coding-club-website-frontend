@@ -1,17 +1,15 @@
-// src/app/components/Header/MobileMenu.tsx
 'use client';
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiCode, FiUsers, FiCalendar, FiAward, FiCpu } from 'react-icons/fi';
-import Link from 'next/link';
 
 const mobileLinks = [
-  { href: '/', icon: <FiCode />, text: 'Home' },
-  { href: '/about', icon: <FiUsers />, text: 'About' },
-  { href: '/events', icon: <FiCalendar />, text: 'Events' },
-  { href: '/projects', icon: <FiCpu />, text: 'Projects' },
-  { href: '/achievements', icon: <FiAward />, text: 'Achievements' },
+  { href: '#home', icon: <FiCode />, text: 'Home' },
+  { href: '#about', icon: <FiUsers />, text: 'About' },
+  { href: '#events', icon: <FiCalendar />, text: 'Events' },
+  { href: '#projects', icon: <FiCpu />, text: 'Projects' },
+  { href: '#achievements', icon: <FiAward />, text: 'Achievements' },
 ];
 
 export default function MobileMenu() {
@@ -37,7 +35,7 @@ export default function MobileMenu() {
           >
             <div className="flex flex-col space-y-6">
               {mobileLinks.map((link) => (
-                <Link
+                <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
@@ -45,16 +43,17 @@ export default function MobileMenu() {
                 >
                   <span className="text-cyan-400">{link.icon}</span>
                   <span>{link.text}</span>
-                </Link>
+                </a>
               ))}
-              
-              <Link
+
+              {/* External page link - keep Link here if /join is a separate page */}
+              <a
                 href="/join"
                 onClick={() => setIsOpen(false)}
                 className="mt-8 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-4 rounded-full text-center font-semibold shadow-lg"
               >
                 Join the Club
-              </Link>
+              </a>
             </div>
           </motion.div>
         )}

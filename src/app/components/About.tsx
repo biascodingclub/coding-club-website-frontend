@@ -81,7 +81,7 @@ export default function About() {
               {
                 title: "Vice Secretary",
                 name: "Harshit Joshi",
-                image: "/Scroll/Scroll2.jpg"
+                image: "/Scroll/harshit_sir1.jpg"
               },
               {
                 title: "Vice Secretary",
@@ -91,7 +91,7 @@ export default function About() {
               {
                 title: "Faculty Head",
                 name: "Dr. Sandesh Tripathi",
-                image: "/Scroll/Scroll4.png"
+                image: "/Scroll/sandesh_sir.png"
               }
             ].map((member, i) => (
               <div
