@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useMemo } from "react";
 import Image from "next/image";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
@@ -71,16 +71,34 @@ const codingClubGallery = [
   }
 ];
 
+interface FloatingStyle {
+  left: string;
+  top: string;
+  animationDuration: string;
+  animationDelay: string;
+  content: string;
+}
+
 export default function CodingClubGallery() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+
+  // Generate stable random styles once
+  const floatingStyles = useMemo<FloatingStyle[]>(() => {
+    return [...Array(60)].map((_, i) => ({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      animationDuration: `${Math.random() * 15 + 10}s`,
+      animationDelay: `${Math.random() * 5}s`,
+      content: i % 3 === 0 ? "function() {" : i % 2 === 0 ? "// BIAS_CC" : "<Code/>",
+    }));
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
 
       const rect = containerRef.current.getBoundingClientRect();
-      const totalScroll = window.innerHeight + rect.height;
       const scrolled = window.scrollY - containerRef.current.offsetTop;
       const percent = Math.min(Math.max(scrolled / (rect.height - window.innerHeight), 0), 1);
 
@@ -100,21 +118,23 @@ export default function CodingClubGallery() {
       style={{ height: `${codingClubGallery.length * 40}vh` }} // Fixed height for full scroll effect
       className="relative w-full bg-gradient-to-b from-gray-900 to-black overflow-hidden"
     >
-
       {/* Floating Code Background */}
       <div className="absolute inset-0 overflow-hidden opacity-20 pointer-events-none z-0">
-        {[...Array(60)].map((_, i) => (
+        {floatingStyles.map((style, i) => (
           <div
             key={i}
             className="absolute text-cyan-400/60 font-mono text-xs md:text-sm"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `float ${Math.random() * 15 + 10}s infinite alternate`,
-              animationDelay: `${Math.random() * 5}s`,
+              left: style.left,
+              top: style.top,
+              animationName: 'float',
+              animationDuration: style.animationDuration,
+              animationIterationCount: 'infinite',
+              animationDirection: 'alternate',
+              animationDelay: style.animationDelay,
             }}
           >
-            {i % 3 === 0 ? "function() {" : i % 2 === 0 ? "// BIAS_CC" : "<Code/>"}
+            {style.content}
           </div>
         ))}
       </div>
