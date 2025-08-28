@@ -1,6 +1,32 @@
-"use client";
+'use client';
+
 import { FiCode, FiCpu, FiUsers, FiAward, FiZap, FiGitPullRequest } from "react-icons/fi";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo } from "react";
+
+const codeSnippets = [
+  "function innovate() {",
+  "const create = true;",
+  "// BIAS Coding Club",
+  "class Developer {",
+  "import { creativity } from 'mind';",
+  "export default function Club() {",
+  "while(learning) { code(); }",
+  "interface Project { awesome: boolean; }",
+  "git push origin master",
+  "npm run creativity",
+  "404: Limits not found",
+  "try { new Idea(); } catch { tryAgain(); }",
+  "docker build -t innovation .",
+  "while(!succeed) { attempt++; }",
+  "const skills = ['JS', 'Python', 'Rust'];",
+  "// TODO: Build something amazing",
+  "console.log('Hello World');",
+  "<Component awesome={true} />",
+  "System.out.println('Create');",
+  "def solve_problem():",
+  "for(let i=0; i<∞; i++) { innovate(); }",
+  "public void changeWorld()"
+];
 
 const codingClubFeatures = [
   {
@@ -47,34 +73,38 @@ const codingClubFeatures = [
   }
 ];
 
-const codeSnippets = [
-  "function innovate() {",
-  "const create = true;",
-  "// BIAS Coding Club",
-  "class Developer {",
-  "import { creativity } from 'mind';",
-  "export default function Club() {",
-  "while(learning) { code(); }",
-  "interface Project { awesome: boolean; }",
-  "git push origin master",
-  "npm run creativity",
-  "404: Limits not found",
-  "try { new Idea(); } catch { tryAgain(); }",
-  "docker build -t innovation .",
-  "while(!succeed) { attempt++; }",
-  "const skills = ['JS', 'Python', 'Rust'];",
-  "// TODO: Build something amazing",
-  "console.log('Hello World');",
-  "<Component awesome={true} />",
-  "System.out.println('Create');",
-  "def solve_problem():",
-  "for(let i=0; i<∞; i++) { innovate(); }",
-  "public void changeWorld()"
-];
+interface StyleConfig {
+  speed: number;
+  size: string;
+  opacity: string;
+  color: string;
+  left: string;
+  top: string;
+  animationDuration: string;
+  animationDelay: string;
+  filter: string;
+  transform: string;
+}
 
 export default function CodingClubScrollSection() {
   const codeElementsRef = useRef<(HTMLDivElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Generate stable random styles once with proper typing
+  const randomStyles = useMemo<StyleConfig[]>(() => {
+    return [...Array(80)].map(() => ({
+      speed: Math.random() * 0.5 + 0.5,
+      size: Math.random() > 0.7 ? 'text-sm' : 'text-xs',
+      opacity: Math.random() > 0.6 ? 'opacity-70' : 'opacity-50',
+      color: Math.random() > 0.7 ? 'text-cyan-400' : 'text-blue-400',
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      animationDuration: `${Math.random() * 15 + 10}s`,
+      animationDelay: `${Math.random() * 5}s`,
+      filter: Math.random() > 0.8 ? 'blur(1px)' : 'none',
+      transform: `scale(${Math.random() * 0.5 + 0.8})`,
+    }));
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -85,7 +115,7 @@ export default function CodingClubScrollSection() {
       const centerY = containerRect.height / 2;
       const mouseX = e.clientX - containerRect.left;
       const mouseY = e.clientY - containerRect.top;
-      
+
       const moveX = (mouseX - centerX) / 30;
       const moveY = (mouseY - centerY) / 30;
 
@@ -110,27 +140,28 @@ export default function CodingClubScrollSection() {
     >
       {/* Floating Code Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(80)].map((_, i) => {
+        {randomStyles.map((style, i) => {
           const snippet = codeSnippets[i % codeSnippets.length];
-          const speed = Math.random() * 0.5 + 0.5;
-          const size = Math.random() > 0.7 ? 'text-sm' : 'text-xs';
-          const opacity = Math.random() > 0.6 ? 'opacity-70' : 'opacity-50';
-          const color = Math.random() > 0.7 ? 'text-cyan-400' : 'text-blue-400';
-          
+
           return (
             <div
               key={i}
-              ref={(el) => (codeElementsRef.current[i] = el)}
-              className={`absolute font-mono ${size} ${opacity} ${color}`}
-              data-speed={speed.toString()}
+              ref={(el) => {
+                codeElementsRef.current[i] = el;
+              }}
+              className={`absolute font-mono ${style.size} ${style.opacity} ${style.color}`}
+              data-speed={style.speed.toString()}
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animation: `float ${Math.random() * 15 + 10}s infinite alternate`,
-                animationDelay: `${Math.random() * 5}s`,
-                filter: `blur(${Math.random() > 0.8 ? '1px' : '0'})`,
-                transform: `scale(${Math.random() * 0.5 + 0.8})`,
-                willChange: 'transform'
+                left: style.left,
+                top: style.top,
+                animationName: 'float',
+                animationDuration: style.animationDuration,
+                animationIterationCount: 'infinite',
+                animationDirection: 'alternate',
+                animationDelay: style.animationDelay,
+                filter: style.filter,
+                transform: style.transform,
+                willChange: 'transform',
               }}
             >
               {snippet}
@@ -164,7 +195,7 @@ export default function CodingClubScrollSection() {
                 className={`snap-center flex-shrink-0 w-[85vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] xl:w-[30vw] h-[60vh] rounded-2xl border border-gray-700/50 ${feature.bgColor} backdrop-blur-sm overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/10`}
               >
                 <div className="h-full flex flex-col p-8">
-                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 mb-6">
+                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 mb-6 text-white">
                     {feature.icon}
                   </div>
                   <h3 className="text-2xl font-bold text-white mb-3">{feature.title}</h3>

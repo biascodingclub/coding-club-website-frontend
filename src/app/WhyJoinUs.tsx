@@ -95,7 +95,7 @@ export default function WhyJoinUs() {
             </span>
           </h2>
           <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-            At BIAS Coding Club, we don't just write code - we create the future.
+            At BIAS Coding Club, we do not just write code - we create the future.
           </p>
         </motion.div>
 

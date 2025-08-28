@@ -1,23 +1,43 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import Image from "next/image";
+
+interface FloatingStyle {
+  left: string;
+  top: string;
+  animationDuration: string;
+  animationDelay: string;
+}
 
 export default function About() {
   useEffect(() => {}, []);
+
+  // Generate stable random styles once
+  const floatingStyles = useMemo<FloatingStyle[]>(() => {
+    return [...Array(50)].map(() => ({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      animationDuration: `${Math.random() * 15 + 10}s`,
+      animationDelay: `${Math.random() * 5}s`,
+    }));
+  }, []);
 
   return (
     <section className="relative w-full min-h-screen bg-gradient-to-b from-black via-gray-900 to-black text-white py-20 px-6 md:px-16 overflow-hidden">
       {/* Floating Code Background */}
       <div className="absolute inset-0 overflow-hidden opacity-20 pointer-events-none z-0">
-        {[...Array(50)].map((_, i) => (
+        {floatingStyles.map((style, i) => (
           <div
             key={i}
             className="absolute text-cyan-400/50 font-mono text-sm"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `float ${Math.random() * 15 + 10}s infinite alternate`,
-              animationDelay: `${Math.random() * 5}s`,
+              left: style.left,
+              top: style.top,
+              animationName: 'float',
+              animationDuration: style.animationDuration,
+              animationIterationCount: 'infinite',
+              animationDirection: 'alternate',
+              animationDelay: style.animationDelay,
             }}
           >
             {i % 3 === 0 ? "let x = 'BIAS_CC';" : i % 2 === 0 ? "// CODE." : "<Club />"}
