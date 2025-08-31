@@ -1,8 +1,8 @@
 // src/app/components/Header/Logo.tsx
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import Image from "next/image";
+import { motion } from "framer-motion";
 
 export default function Logo() {
   return (
@@ -22,11 +22,12 @@ export default function Logo() {
           priority
         />
       </div>
-      
-      <div className="hidden md:block">
-        <motion.h1 
+
+      <div className="hidden lg:block">
+        <motion.h1
           whileHover={{ scale: 1.02 }}
-          className="text-white font-bold text-xl bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+          className="text-white font-bold text-xl bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400"
+        >
           BIAS Coding Club
         </motion.h1>
         <p className="text-cyan-300 text-xs font-mono mt-1">

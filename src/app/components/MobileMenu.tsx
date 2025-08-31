@@ -1,22 +1,30 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiCode, FiUsers, FiCalendar, FiAward, FiCpu } from 'react-icons/fi';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FiMenu,
+  FiX,
+  FiCode,
+  FiUsers,
+  FiCalendar,
+  FiAward,
+  FiCpu,
+} from "react-icons/fi";
 
 const mobileLinks = [
-  { href: '#home', icon: <FiCode />, text: 'Home' },
-  { href: '#about', icon: <FiUsers />, text: 'About' },
-  { href: '#events', icon: <FiCalendar />, text: 'Events' },
-  { href: '#projects', icon: <FiCpu />, text: 'Projects' },
-  { href: '#achievements', icon: <FiAward />, text: 'Achievements' },
+  { href: "#home", icon: <FiCode />, text: "Home" },
+  { href: "#about", icon: <FiUsers />, text: "About" },
+  { href: "#events", icon: <FiCalendar />, text: "Events" },
+  { href: "#projects", icon: <FiCpu />, text: "Projects" },
+  { href: "#achievements", icon: <FiAward />, text: "Achievements" },
 ];
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="text-gray-300 hover:text-white p-2 rounded-lg focus:outline-none"
