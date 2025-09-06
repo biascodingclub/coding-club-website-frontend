@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Logo from './Logo';
 import NavLinks from './NavLinks';
-import CTAButton from './CTAButton';
+
 import MobileMenu from './MobileMenu';
 
 export default function Header() {
@@ -35,7 +35,7 @@ export default function Header() {
         
         <div className="flex items-center">
           <NavLinks />
-          <CTAButton />
+          
           <MobileMenu />
         </div>
       </div>

@@ -32,22 +32,7 @@ export default function CTAButton() {
         {/* White border glow */}
         <span className="absolute inset-0 rounded-full border-2 border-white/10 group-hover:border-white/20 transition-all" />
         
-        {/* Text container with proper z-index */}
-        <span className="relative z-10 flex items-center text-white">
-          <span className="font-semibold tracking-wide mr-2">
-            Join the Club
-          </span>
-          <motion.span
-            initial={{ x: 0 }}
-            whileHover={{ 
-              x: 4,
-              transition: { type: 'spring', stiffness: 500 }
-            }}
-            className="text-cyan-200 group-hover:text-white transition-colors"
-          >
-            →
-          </motion.span>
-        </span>
+       
       </Link>
     </motion.div>
   );
